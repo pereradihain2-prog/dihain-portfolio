@@ -10,7 +10,7 @@ type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
 
 const inputClasses =
   "w-full rounded-input border border-line bg-surface-2 px-4 py-3 text-base text-paper " +
-  "placeholder:text-titanium focus:border-racing focus-visible:ring-0 disabled:opacity-45";
+  "placeholder:text-titanium focus:border-racing disabled:opacity-45";
 
 const labelClasses =
   "mb-2 block font-mono text-xs uppercase tracking-[0.08em] text-titanium";

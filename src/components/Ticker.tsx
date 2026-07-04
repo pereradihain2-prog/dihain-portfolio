@@ -8,15 +8,16 @@ import { hero } from "@/content/site";
  */
 export default function Ticker() {
   return (
-    <div
-      aria-label={hero.ticker}
-      className="overflow-hidden border-y border-line bg-canvas py-3"
-    >
-      <div className="flex w-max animate-ticker whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none">
+    <div className="overflow-hidden border-y border-line bg-canvas py-3">
+      {/* Screen readers get the text once, statically */}
+      <p className="sr-only">{hero.ticker}</p>
+      <div
+        aria-hidden="true"
+        className="flex w-max animate-ticker whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none"
+      >
         {[false, true].map((isCopy) => (
           <span
             key={String(isCopy)}
-            aria-hidden="true"
             className="pr-4 font-mono text-[13px] uppercase tracking-[0.08em] text-titanium"
           >
             {hero.ticker}

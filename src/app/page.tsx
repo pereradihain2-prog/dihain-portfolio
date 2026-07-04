@@ -12,8 +12,14 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only z-[60] rounded-full bg-racing px-5 py-3 font-medium text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Stats />
         <About />

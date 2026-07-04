@@ -19,7 +19,24 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
     if (!open) return;
     closeRef.current?.focus();
     document.documentElement.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      // Keep Tab focus cycling inside the dialog
+      if (e.key === "Tab") {
+        const menu = document.getElementById("mobile-menu");
+        const focusables = menu?.querySelectorAll<HTMLElement>("a[href], button");
+        if (!focusables?.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.style.overflow = "";

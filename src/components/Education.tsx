@@ -42,9 +42,9 @@ export default function Education() {
                   {card.detail}
                 </p>
                 {/* ⚠️ PENDING detail (e.g. school name) → honest styled placeholder */}
-                {card.pendingDetail === null && card.title.includes("High School") && (
+                {card.pendingDetail === null && card.pendingPlaceholder && (
                   <p className="mt-4 inline-block rounded-full border border-dashed border-line px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-titanium">
-                    School details coming soon
+                    {card.pendingPlaceholder}
                   </p>
                 )}
                 {card.pendingDetail && (

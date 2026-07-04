@@ -94,6 +94,11 @@ export interface EducationCard {
   detail: string;
   /** Extra detail Dihain still owes (school name etc.) — null until provided */
   pendingDetail: PendingText;
+  /**
+   * Placeholder shown while pendingDetail is null. Omit on cards
+   * that owe nothing.
+   */
+  pendingPlaceholder?: string;
 }
 
 // ============================================================
@@ -362,6 +367,7 @@ export const education: EducationCard[] = [
     detail: "Sherwood Park, Alberta.",
     // ⚠️ PENDING: add school name + (optional) average and relevant courses/clubs.
     pendingDetail: null,
+    pendingPlaceholder: "School details coming soon",
   },
   {
     when: "2025 — Present",
