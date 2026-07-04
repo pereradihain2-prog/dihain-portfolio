@@ -10,6 +10,7 @@ Where to put each item once you have it: open `src/content/site.ts`, find the ma
 - [ ] **GitHub profile URL** → `site.ts` → `hero.socials` ("GitHub") and `contact.directLinks` ("GitHub")
 - [ ] **Professional email address** → `site.ts` → `hero.socials` ("Email") and `contact.directLinks` ("Email") as `mailto:...`
 - [ ] **Formspree form ID** → `site.ts` → `contact.form.endpoint` (e.g. `https://formspree.io/f/XXXXXXXX`)
+- [ ] **Site URL after first Vercel deploy** → `site.ts` → `seo.siteUrl` (fixes the sitemap URL, canonical/OG links, and the build warning)
 
 ## Project URLs
 
