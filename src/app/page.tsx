@@ -1,10 +1,11 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Stats from "@/components/Stats";
+import About from "@/components/About";
 
 /**
  * Single-page portfolio. Sections are added phase by phase —
- * Stats/About (3), Projects (4), Skills/Education (5),
- * Contact/Footer (6).
+ * Projects (4), Skills/Education (5), Contact/Footer (6).
  */
 export default function Home() {
   return (
@@ -12,6 +13,8 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
+        <Stats />
+        <About />
       </main>
     </>
   );

@@ -40,6 +40,11 @@ const config: Config = {
       maxWidth: {
         content: "1200px", // max content width (DESIGN-SYSTEM.md)
       },
+      spacing: {
+        // Section vertical padding tokens: 120px desktop / 72px mobile
+        section: "7.5rem",
+        "section-sm": "4.5rem",
+      },
       keyframes: {
         // Telemetry ticker marquee — content is duplicated, so -50% = one loop
         ticker: {
