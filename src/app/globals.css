@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Fallback anchor behavior; Lenis smooth scroll takes over when motion is allowed. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-carbon font-sans text-paper antialiased;
+  }
+
+  ::selection {
+    @apply bg-racing text-paper;
+  }
+
+  /* Visible keyboard focus ring in the accent color — accessibility floor. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-racing ring-offset-2 ring-offset-carbon;
+  }
+}
