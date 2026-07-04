@@ -454,4 +454,10 @@ export const seo = {
   title: "Dihain Perera — Developer & Founder | Alberta",
   description:
     "17-year-old developer and founder of Northrise Digital, building AI tools and websites for real clients in Alberta, Canada.",
+  /**
+   * ⚠️ PENDING: the site's public URL — set this right after the
+   * first Vercel deploy (e.g. "https://your-project.vercel.app",
+   * later the custom domain). Powers canonical/OG URLs + sitemap.
+   */
+  siteUrl: null as PendingUrl,
 };

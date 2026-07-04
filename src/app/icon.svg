@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: DP monogram + racing line on carbon (palette tokens) -->
+  <rect width="64" height="64" rx="14" fill="#0A0A0C"/>
+  <text x="32" y="38" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="26" font-weight="900" fill="#F5F5F4">DP</text>
+  <rect x="14" y="46" width="36" height="4" rx="2" fill="#E10600"/>
+</svg>

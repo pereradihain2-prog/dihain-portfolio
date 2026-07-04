@@ -27,6 +27,19 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: seo.title,
   description: seo.description,
+  // metadataBase activates once siteUrl is set in site.ts (after first deploy)
+  ...(seo.siteUrl && { metadataBase: new URL(seo.siteUrl) }),
+  openGraph: {
+    title: seo.title,
+    description: seo.description,
+    type: "website",
+    locale: "en_CA",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+  },
 };
 
 export default function RootLayout({
