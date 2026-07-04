@@ -40,6 +40,16 @@ const config: Config = {
       maxWidth: {
         content: "1200px", // max content width (DESIGN-SYSTEM.md)
       },
+      keyframes: {
+        // Telemetry ticker marquee — content is duplicated, so -50% = one loop
+        ticker: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+      },
+      animation: {
+        ticker: "ticker 40s linear infinite",
+      },
     },
   },
   plugins: [],

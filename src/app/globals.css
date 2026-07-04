@@ -8,6 +8,16 @@
     scroll-behavior: smooth;
   }
 
+  /* Lenis recommended styles — while Lenis drives scrolling, native
+     smooth behavior must be off or the two easings fight. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -25,5 +35,16 @@
   /* Visible keyboard focus ring in the accent color — accessibility floor. */
   :focus-visible {
     @apply outline-none ring-2 ring-racing ring-offset-2 ring-offset-carbon;
+  }
+}
+
+@layer components {
+  /* The one allowed glow: ambient red/carbon hero light (DESIGN-SYSTEM.md). */
+  .hero-glow {
+    background: radial-gradient(
+      ellipse 60% 50% at 75% 0%,
+      rgb(225 6 0 / 0.14),
+      transparent 70%
+    );
   }
 }

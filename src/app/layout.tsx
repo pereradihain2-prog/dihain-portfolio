@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import { seo } from "@/content/site";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 // Self-hosted via next/font — no layout shift (DESIGN-SYSTEM.md).
@@ -36,7 +37,14 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* With JS disabled, animated elements must still be readable:
+            undo Framer Motion's server-rendered hidden states. */}
+        <noscript>
+          <style>{`[style]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
