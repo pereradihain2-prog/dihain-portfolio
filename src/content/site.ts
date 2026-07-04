@@ -407,6 +407,12 @@ export const contact = {
     },
     submitLabel: "Send message",
     successMessage: "Got it — I'll reply soon.",
+    /** Shown if the network/Formspree request fails */
+    failMessage:
+      "That didn't send. Please try again in a minute, or reach me through the links here.",
+    /** Shown while the endpoint above is still ⚠️ PENDING */
+    pendingNote:
+      "The form goes live soon — reach me through the direct links instead.",
   },
   /** Direct links column — one-click each. null = ⚠️ PENDING → disabled. */
   directLinks: [
