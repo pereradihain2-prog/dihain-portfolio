@@ -1,45 +1,36 @@
 /**
- * App — the whole site, top to bottom. Reorder sections here.
+ * App — routing + everything that appears on every page.
+ * "/"               → Home (all the sections)
+ * "/project/<slug>" → ProjectPage (one project, full story)
  */
-import { useState } from "react";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "motion/react";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { Preloader } from "@/components/Preloader";
 import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
-import { Manifesto } from "@/components/Manifesto";
-import { Ticker } from "@/components/Ticker";
-import { Work } from "@/components/Work";
-import { Studio } from "@/components/Studio";
-import { About } from "@/components/About";
-import { Toolkit } from "@/components/Toolkit";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import Home from "@/pages/Home";
+import ProjectPage from "@/pages/ProjectPage";
+import ContactPage from "@/pages/ContactPage";
+import AboutPage from "@/pages/AboutPage";
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
+  const location = useLocation();
 
   return (
     <>
       <SmoothScroll />
       <div className="noise" aria-hidden />
-
-      <AnimatePresence>
-        {!loaded && <Preloader onDone={() => setLoaded(true)} />}
-      </AnimatePresence>
-
       <Nav />
 
-      <main>
-        <Hero ready={loaded} />
-        <Manifesto />
-        <Ticker />
-        <Work />
-        <Studio />
-        <About />
-        <Toolkit />
-        <Contact />
-      </main>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/project/:slug" element={<ProjectPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AnimatePresence>
 
       <Footer />
     </>

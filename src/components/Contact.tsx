@@ -1,12 +1,12 @@
 /**
- * Contact — the closing call-to-action. Giant staggered headline,
- * magnetic email button, LinkedIn + (pending) GitHub links.
+ * Contact — the short closing call-to-action on the home page.
+ * The real contact experience lives at /contact — every button
+ * here leads there.
  */
 import { motion } from "motion/react";
 import { contact } from "@/content/site";
 import { fadeUp, staggerParent } from "@/lib/motion";
 import { Button } from "@/components/ui/Button";
-import { PendingLink } from "@/components/ui/PendingLink";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function Contact() {
@@ -20,7 +20,7 @@ export function Contact() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-96"
         style={{
           background:
-            "radial-gradient(ellipse 70% 100% at 50% 100%, rgb(255 90 31 / 0.14), transparent 70%)",
+            "radial-gradient(ellipse 70% 100% at 50% 100%, rgb(255 90 31 / 0.12), transparent 70%)",
         }}
       />
 
@@ -42,7 +42,7 @@ export function Contact() {
             <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-1 align-bottom">
               <motion.span variants={fadeUp} className="inline-block">
                 {word}
-                {i < words.length - 1 && " "}
+                {i < words.length - 1 && " "}
               </motion.span>
             </span>
           ))}
@@ -56,13 +56,10 @@ export function Contact() {
 
         <Reveal delay={0.35}>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
-            <Button href={`mailto:${contact.email}`}>{contact.emailCta}</Button>
+            <Button to="/contact">Let's talk</Button>
             <Button href={contact.linkedin.href} variant="ghost">
               {contact.linkedin.label}
             </Button>
-          </div>
-          <div className="mt-8">
-            <PendingLink href={contact.github.href}>{contact.github.label}</PendingLink>
           </div>
         </Reveal>
       </div>

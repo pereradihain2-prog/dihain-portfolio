@@ -1,7 +1,7 @@
 /**
- * About — the student-builder story. Staggered paragraphs on the
- * left, a quick-facts glass card + animated counters on the right,
- * closed by the accent pull-quote.
+ * About — "WHO IS / DIHAIN." A polaroid portrait card + animated
+ * counters on the left, the story + gray fact cards on the right,
+ * closing with the pull-quote and a link to the full /about page.
  */
 import { useEffect, useRef } from "react";
 import {
@@ -12,12 +12,12 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import { about } from "@/content/site";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { about, hero } from "@/content/site";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
 
 /** Number that counts up from 0 the first time it scrolls into view. */
-function Counter({ value }: { value: number }) {
+export function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduced = useReducedMotion();
@@ -35,7 +35,7 @@ function Counter({ value }: { value: number }) {
   }, [inView, value, mv, reduced]);
 
   return (
-    <motion.span ref={ref} className="font-display text-5xl text-ink md:text-6xl">
+    <motion.span ref={ref} className="font-display text-4xl text-ink md:text-5xl">
       {rounded}
     </motion.span>
   );
@@ -44,51 +44,50 @@ function Counter({ value }: { value: number }) {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-28 md:py-36">
-      <SectionHeading eyebrow={about.eyebrow} headline={about.headline} />
+      {/* heading, template style: pill badge + two-tone headline */}
+      <Reveal>
+        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-neutral-600">
+          <span aria-hidden className="text-accent">✳</span>
+          {about.badge.toUpperCase()}
+        </span>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <h2 className="mt-6 font-heading text-6xl font-bold tracking-tight md:text-8xl">
+          <span className="block text-ink">{about.headlineTop}</span>
+          <span className="block text-ink/30">{about.headlineBottom}</span>
+        </h2>
+      </Reveal>
 
-      <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-        {/* story */}
-        <div>
-          {about.paragraphs.map((paragraph, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <p className="mb-6 text-base leading-relaxed text-muted md:text-lg">
-                {paragraph}
-              </p>
-            </Reveal>
-          ))}
-
-          <Reveal delay={0.2}>
-            <blockquote className="mt-10 border-l-2 border-accent pl-6">
-              <p className="font-heading text-2xl font-semibold leading-snug tracking-tight text-ink md:text-3xl">
-                {about.pullQuote}
-              </p>
-            </blockquote>
-          </Reveal>
-        </div>
-
-        {/* quick facts + counters */}
+      <div className="mt-16 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        {/* portrait polaroid + counters */}
         <div className="flex flex-col gap-6">
-          <Reveal delay={0.15}>
-            <div className="glass rounded-3xl p-7 transition-colors duration-500 hover:border-accent/30">
-              <dl className="space-y-5">
-                {about.facts.map((fact) => (
-                  <div key={fact.label} className="flex items-baseline justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
-                    <dt className="font-mono text-[10px] tracking-[0.25em] text-accent">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-right font-heading text-sm font-semibold text-ink">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Reveal>
+          {hero.portrait && (
+            <Reveal>
+              <div className="rounded-2xl bg-white p-3 shadow-[0_2px_16px_rgb(0_0_0_/_0.06)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgb(0_0_0_/_0.12)]">
+                <div className="overflow-hidden rounded-xl">
+                  <img
+                    src={hero.portrait}
+                    alt={hero.portraitAlt}
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2.5">
+                  <span className="flex items-center gap-2 font-heading text-sm font-semibold text-neutral-900">
+                    <span aria-hidden className="text-accent">✳</span>
+                    {about.portraitCaption.title}
+                  </span>
+                  <span className="font-mono text-[11px] tracking-wide text-neutral-500">
+                    /{about.portraitCaption.category}
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+          )}
 
           <div className="grid grid-cols-3 gap-4">
             {about.stats.map((stat, i) => (
-              <Reveal key={stat.label} delay={0.2 + i * 0.1}>
-                <div className="glass h-full rounded-2xl p-4 text-center transition-colors duration-500 hover:border-accent/30">
+              <Reveal key={stat.label} delay={0.1 + i * 0.1}>
+                <div className="h-full rounded-2xl bg-white p-4 text-center shadow-[0_2px_16px_rgb(0_0_0_/_0.05)] transition-all duration-500 hover:-translate-y-1">
                   <div className="flex items-baseline justify-center gap-0.5">
                     <Counter value={stat.value} />
                     {stat.suffix && (
@@ -100,6 +99,53 @@ export function About() {
               </Reveal>
             ))}
           </div>
+        </div>
+
+        {/* story + fact cards */}
+        <div>
+          {about.paragraphs.map((paragraph, i) => (
+            <Reveal key={i} delay={i * 0.08}>
+              <p
+                className={
+                  i === 0
+                    ? "font-heading text-2xl font-semibold leading-snug tracking-tight text-ink md:text-3xl"
+                    : "mt-6 text-base leading-relaxed text-muted md:text-lg"
+                }
+              >
+                {paragraph}
+              </p>
+            </Reveal>
+          ))}
+
+          {/* gray fact cards, like the contact page */}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {about.facts.map((fact, i) => (
+              <Reveal key={fact.label} delay={0.1 + i * 0.06}>
+                <div className="flex h-28 flex-col justify-between rounded-xl bg-neutral-200/60 p-5">
+                  <p className="font-mono text-xs text-muted">{fact.label}</p>
+                  <p className="font-heading text-sm font-bold uppercase leading-snug text-ink">
+                    {fact.value}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.2}>
+            <blockquote className="mt-10 border-l-2 border-accent pl-6">
+              <p className="font-heading text-xl font-semibold leading-snug tracking-tight text-ink md:text-2xl">
+                {about.pullQuote}
+              </p>
+            </blockquote>
+          </Reveal>
+
+          <Reveal delay={0.28}>
+            <div className="mt-10">
+              <Button to={about.cta.route} variant="ghost">
+                {about.cta.label}
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

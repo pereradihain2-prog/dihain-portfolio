@@ -10,15 +10,15 @@
 
 @theme {
   /* ---- COLORS (edit these to re-theme the site) ---------- */
-  --color-bg: #0b0b10; /* page background (near-black) */
-  --color-surface: #14141c; /* card / panel background     */
-  --color-ink: #f5f5f7; /* main text                   */
-  --color-muted: #a3a3b2; /* secondary text              */
+  --color-bg: #f5f3ee; /* page background (warm off-white) */
+  --color-surface: #ffffff; /* card / panel background     */
+  --color-ink: #161513; /* main text (near-black)      */
+  --color-muted: #6d6a64; /* secondary text              */
   --color-accent: #ff5a1f; /* THE accent (ember orange)   */
   --color-accent-soft: #ff8a5c; /* lighter accent for glows    */
   --color-ember-1: #c94e1e; /* hero background gradient top (burnt orange) */
   --color-ember-2: #9e3910; /* hero background gradient bottom */
-  --color-line: rgb(255 255 255 / 0.08); /* hairline borders */
+  --color-line: rgb(0 0 0 / 0.09); /* hairline borders */
 
   /* ---- FONTS (Geist — same family as the Portfoliob template) */
   --font-display: "Geist", system-ui, sans-serif; /* giant hero name (weight set below) */
@@ -41,7 +41,7 @@
     @apply bg-accent text-bg;
   }
 
-  /* Thin dark scrollbar so the site feels finished edge-to-edge */
+  /* Thin scrollbar so the site feels finished edge-to-edge */
   ::-webkit-scrollbar {
     width: 10px;
   }
@@ -49,11 +49,11 @@
     background: var(--color-bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: #26262f;
+    background: #d4d0c8;
     border-radius: 8px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a46;
+    background: #bab5ab;
   }
 }
 
@@ -75,17 +75,17 @@ html.lenis body {
     letter-spacing: -0.03em;
   }
 
-  /* Frosted glass panel — used for nav, cards, chips */
+  /* Frosted panel — used for nav, cards, chips (light theme) */
   .glass {
-    background: rgb(255 255 255 / 0.04);
-    border: 1px solid rgb(255 255 255 / 0.08);
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(0 0 0 / 0.07);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
 
   /* Hollow/outlined display text (watermarks) */
   .text-outline {
-    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.14);
+    -webkit-text-stroke: 1.5px rgb(0 0 0 / 0.14);
     color: transparent;
   }
 

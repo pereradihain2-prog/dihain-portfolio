@@ -1,10 +1,11 @@
 /**
- * ProjectCard — one project on the Work shelf.
- * If the project has no screenshot yet (image: null), it renders a
- * styled gradient plate using the project's `tint` colors instead.
+ * ProjectCard — a white polaroid-style card (like the Portfoliob
+ * template): image on top, gray caption bar below with
+ * "✳ Title …… /Category". The whole card links to /project/<slug>.
+ * Hover: image zooms, a "+" button fades in, card lifts.
  */
+import { Link } from "react-router-dom";
 import type { Project } from "@/content/site";
-import { PendingLink } from "@/components/ui/PendingLink";
 import { cn } from "@/lib/cn";
 
 interface ProjectCardProps {
@@ -14,15 +15,16 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, className }: ProjectCardProps) {
   return (
-    <article
+    <Link
+      to={`/project/${project.slug}`}
       className={cn(
-        "glass group flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500",
-        "hover:border-accent/40 hover:shadow-[0_0_48px_rgb(255_90_31_/_0.12)]",
+        "group block rounded-2xl bg-white p-3 shadow-[0_2px_16px_rgb(0_0_0_/_0.06)] transition-all duration-500",
+        "hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgb(0_0_0_/_0.12)]",
         className,
       )}
     >
       {/* --- image / placeholder plate --------------------------- */}
-      <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
+      <div className="relative aspect-[16/11] overflow-hidden rounded-xl">
         {project.image ? (
           <img
             src={project.image}
@@ -35,71 +37,41 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
             aria-label={project.imageAlt}
             className="flex h-full w-full items-center justify-center transition-transform duration-700 group-hover:scale-105"
             style={{
-              background: `linear-gradient(135deg, ${project.tint[0]} 0%, ${project.tint[1]}33 100%)`,
+              background: `linear-gradient(135deg, ${project.tint[0]} 0%, ${project.tint[1]}55 100%)`,
             }}
           >
             <span
               aria-hidden
-              className="select-none font-display text-[clamp(3rem,6vw,5rem)] uppercase leading-none opacity-20"
+              className="select-none font-display text-[clamp(2.6rem,5vw,4.2rem)] uppercase leading-none opacity-25"
               style={{ color: project.tint[1] }}
             >
               {project.title.split(" ")[0]}
             </span>
-            <span className="absolute bottom-4 left-4 rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-widest text-muted">
+            <span className="absolute bottom-3 left-3 rounded-full bg-black/30 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white/80 backdrop-blur">
               SCREENSHOT COMING SOON
             </span>
           </div>
         )}
 
-        {project.featured && (
-          <span className="absolute right-4 top-4 rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-medium tracking-widest text-bg">
-            FEATURED
-          </span>
-        )}
-
-        {/* hover cue */}
-        <span className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-bg/70 px-3 py-1.5 font-mono text-[10px] tracking-widest text-ink opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100">
-          VIEW PROJECT <span aria-hidden className="text-accent">→</span>
+        {/* hover "+" button */}
+        <span
+          aria-hidden
+          className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center rounded-full bg-white/85 font-heading text-2xl font-medium text-neutral-900 opacity-0 backdrop-blur transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
+        >
+          +
         </span>
       </div>
 
-      {/* --- copy ------------------------------------------------- */}
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-accent">
-          {project.meta.toUpperCase()}
-        </p>
-        <h3 className="mt-2 font-heading text-2xl font-bold tracking-tight text-ink">
+      {/* --- caption bar ------------------------------------------ */}
+      <div className="mt-3 flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2.5">
+        <span className="flex items-center gap-2 font-heading text-sm font-semibold text-neutral-900">
+          <span aria-hidden className="text-accent">✳</span>
           {project.title}
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
-
-        {project.nextMilestone && (
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            <span className="font-mono text-[10px] tracking-widest text-accent-soft">
-              NEXT MILESTONE:{" "}
-            </span>
-            {project.nextMilestone}
-          </p>
-        )}
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-wide text-muted transition-colors duration-300 group-hover:border-accent/30"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center gap-6 pt-5">
-          <PendingLink href={project.links.live}>Live site</PendingLink>
-          {"github" in project.links && (
-            <PendingLink href={project.links.github ?? null}>GitHub</PendingLink>
-          )}
-        </div>
+        </span>
+        <span className="font-mono text-[11px] tracking-wide text-neutral-500">
+          /{project.category}
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }

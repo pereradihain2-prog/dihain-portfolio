@@ -1,9 +1,11 @@
 /**
- * Nav — fixed glass navigation. Transparent at the top of the page,
- * frosts into a glass bar once you scroll. Full-screen staggered
- * menu on mobile.
+ * Nav — fixed navigation. Over the orange hero it's transparent
+ * with white text; once you scroll (or on project pages) it frosts
+ * into a light glass bar with dark text. Full-screen staggered
+ * menu on mobile. Anchor links work from any page.
  */
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/content/site";
 import { EASE, scrollToAnchor } from "@/lib/motion";
@@ -12,6 +14,12 @@ import { cn } from "@/lib/cn";
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const isHome = pathname === "/";
+  /** true while floating over the orange hero → white text */
+  const overHero = isHome && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -28,10 +36,25 @@ export function Nav() {
     };
   }, [open]);
 
-  function go(anchor: string) {
+  /** target "#section" scrolls on the home page · "/page" navigates */
+  function go(target: string) {
     setOpen(false);
-    // wait a beat so the menu can close before the page scrolls
-    setTimeout(() => scrollToAnchor(anchor), open ? 250 : 0);
+    if (!target.startsWith("#")) {
+      navigate(target);
+      return;
+    }
+    if (!isHome) {
+      // jump home first; Home reads the hash and scrolls there
+      navigate(`/${target}`);
+      return;
+    }
+    setTimeout(() => scrollToAnchor(target), open ? 250 : 0);
+  }
+
+  function goHome() {
+    setOpen(false);
+    if (!isHome) navigate("/");
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
@@ -44,12 +67,15 @@ export function Nav() {
       >
         <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-6">
           <a
-            href="#top"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              goHome();
             }}
-            className="font-heading text-lg font-bold tracking-tight text-ink"
+            className={cn(
+              "font-heading text-lg font-bold tracking-tight transition-colors duration-500",
+              overHero ? "text-white" : "text-ink",
+            )}
           >
             {nav.logo}
             <span className="text-accent">.</span>
@@ -59,25 +85,35 @@ export function Nav() {
           <div className="hidden items-center gap-8 md:flex">
             {nav.links.map((link) => (
               <a
-                key={link.anchor}
-                href={link.anchor}
+                key={link.target}
+                href={link.target}
                 onClick={(e) => {
                   e.preventDefault();
-                  go(link.anchor);
+                  go(link.target);
                 }}
-                className="group relative font-mono text-xs tracking-[0.2em] text-ink/60 transition-colors hover:text-ink"
+                className={cn(
+                  "group relative font-mono text-xs tracking-[0.2em] transition-colors duration-500",
+                  overHero
+                    ? "text-white/75 hover:text-white"
+                    : "text-ink/60 hover:text-ink",
+                )}
               >
                 {link.label.toUpperCase()}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
             <a
-              href={nav.cta.anchor}
+              href={nav.cta.target}
               onClick={(e) => {
                 e.preventDefault();
-                go(nav.cta.anchor);
+                go(nav.cta.target);
               }}
-              className="rounded-full bg-ink px-5 py-2 font-heading text-sm font-semibold text-bg transition-all duration-300 hover:shadow-[0_0_28px_rgb(255_255_255_/_0.3)]"
+              className={cn(
+                "rounded-full px-5 py-2 font-heading text-sm font-semibold transition-all duration-500",
+                overHero
+                  ? "bg-white text-neutral-900 hover:shadow-[0_0_28px_rgb(255_255_255_/_0.35)]"
+                  : "bg-ink text-white hover:shadow-[0_8px_24px_rgb(0_0_0_/_0.25)]",
+              )}
             >
               {nav.cta.label}
             </a>
@@ -92,13 +128,15 @@ export function Nav() {
           >
             <span
               className={cn(
-                "h-0.5 w-6 bg-ink transition-all duration-300",
+                "h-0.5 w-6 transition-all duration-300",
+                overHero && !open ? "bg-white" : "bg-ink",
                 open && "translate-y-1 rotate-45",
               )}
             />
             <span
               className={cn(
-                "h-0.5 w-6 bg-ink transition-all duration-300",
+                "h-0.5 w-6 transition-all duration-300",
+                overHero && !open ? "bg-white" : "bg-ink",
                 open && "-translate-y-1 -rotate-45",
               )}
             />
@@ -119,11 +157,11 @@ export function Nav() {
             <div className="flex flex-col gap-2">
               {[...nav.links, nav.cta].map((link, i) => (
                 <motion.a
-                  key={link.anchor}
-                  href={link.anchor}
+                  key={link.target}
+                  href={link.target}
                   onClick={(e) => {
                     e.preventDefault();
-                    go(link.anchor);
+                    go(link.target);
                   }}
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}

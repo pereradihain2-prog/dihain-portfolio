@@ -19,15 +19,25 @@
 export type PendingUrl = string | null;
 
 export interface Project {
-  /** Unique id used for React keys */
+  /** Unique id — also the detail page URL: /project/<slug> */
   slug: string;
-  /** true → gets the FEATURED badge + slightly richer card */
+  /** true → gets the biggest card in the grid */
   featured: boolean;
   title: string;
+  /** The "/Design"-style tag on the card's caption bar */
+  category: string;
   /** Small mono line above the title, e.g. "Client Project · Live Site" */
   meta: string;
   /** 1–2 sentences: what it is + why it's real. */
   description: string;
+  /** ---- detail page content ------------------------------- */
+  year: string;
+  role: string;
+  status: string;
+  /** Paragraphs on the project page — write freely, one string each */
+  overview: string[];
+  /** Bullet list of what's actually built (keep it literally true) */
+  features: string[];
   /** Planned work — always shown labelled "Next milestone", never as done. */
   nextMilestone?: string;
   tags: string[];
@@ -52,12 +62,14 @@ export interface Project {
 
 export const nav = {
   logo: "Dihain",
+  /** target starting with "#" scrolls on the home page; "/" opens a page */
   links: [
-    { label: "Work", anchor: "#work" },
-    { label: "About", anchor: "#about" },
-    { label: "Toolkit", anchor: "#toolkit" },
+    { label: "Work", target: "#work" },
+    { label: "About", target: "/about" },
+    { label: "Toolkit", target: "#toolkit" },
   ],
-  cta: { label: "Let's talk", anchor: "#contact" },
+  /** The button — goes to the contact PAGE */
+  cta: { label: "Let's talk", target: "/contact" },
 };
 
 // ============================================================
@@ -66,12 +78,11 @@ export const nav = {
 
 export const hero = {
   eyebrow: "Student · Developer · Builder",
-  /** The uppercase statement block on the left (\n = line break) */
-  statement: "Seventeen. Self-taught.\nBuilding real things.",
+  /** The uppercase statement on the left (like the template) */
   subline:
     "I design and develop websites, AI projects, and digital experiences that help people and businesses stand out.",
   primaryCta: { label: "See my work", anchor: "#work" },
-  ghostCta: { label: "Get in touch", anchor: "#contact" },
+  ghostCta: { label: "Get in touch", route: "/contact" },
   scrollCue: "Scroll to explore",
   /** The giant display name at the bottom of the hero */
   giantName: "DIHAIN",
@@ -87,17 +98,12 @@ export const hero = {
    */
   portrait: "/images/dihain.jpg" as string | null,
   portraitAlt: "Dihain",
-  /** Floating white cards (desktop only) — edit or remove freely */
-  chips: [
-    { label: "Northrise Digital", sub: "/ my studio" },
-    { label: "Now building", sub: "Alberta Wildfire Tracker" },
-  ],
   /** The dark "Let's Talk" card bottom-right (desktop only) */
   talkCard: {
     title: "Let's Talk",
     name: "Dihain",
     role: "Developer & Founder",
-    anchor: "#contact",
+    route: "/contact",
   },
 };
 
@@ -114,9 +120,30 @@ export const manifesto =
 // ============================================================
 
 export const workSection = {
-  eyebrow: "01 / WORK",
-  headline: "What I'm working on.",
-  hint: "Scroll — the shelf slides sideways",
+  /** The small pill above the heading */
+  badge: "Portfolio",
+  /** Two heading lines — first renders dark, second gray */
+  headlineTop: "MY",
+  headlineBottom: "PROJECTS.",
+  /** The little cue under the heading */
+  hint: "Click a project to read the full story",
+};
+
+/** Labels used on every project detail page */
+export const projectPage = {
+  back: "All projects",
+  metaLabels: {
+    year: "Year",
+    role: "Role",
+    category: "Category",
+    status: "Status",
+  },
+  overviewTitle: "About this project",
+  featuresTitle: "What's inside",
+  milestoneTitle: "Next milestone",
+  liveLabel: "Visit live site",
+  githubLabel: "View on GitHub",
+  nextLabel: "Next project",
 };
 
 export const projects: Project[] = [
@@ -124,11 +151,27 @@ export const projects: Project[] = [
     slug: "alberta-wildfire-tracker",
     featured: true,
     title: "Alberta Wildfire Tracker",
+    category: "AI · Data",
     meta: "AI & Data Platform · Flask + React",
     description:
       "An interactive platform mapping 20 years of Government of Alberta wildfire data (2006–2025) — a Leaflet.js map with color-coded fire markers, a year filter, and live statistics.",
+    year: "2026",
+    role: "Solo design & build",
+    status: "In development",
+    overview: [
+      "Alberta gets hit by wildfires every year, and the Government of Alberta publishes two decades of fire data — but it's raw and hard to explore. I'm building a platform that turns that data into something anyone can understand.",
+      "The tracker maps every recorded fire from 2006 to 2025 on an interactive Leaflet.js map, with color-coded markers by severity, a year slider, and live statistics that update as you filter — fires shown, hectares burned, largest fire, and peak month.",
+      "It runs on a Flask backend serving the processed government data to a React frontend. This is the project where I'm learning the most right now: real data is messy, and making it fast and readable is the whole challenge.",
+    ],
+    features: [
+      "Interactive map of ~20 years of Government of Alberta fire data",
+      "Color-coded fire markers by severity class",
+      "Year filter (2006–2025) with live-updating statistics",
+      "Dashboard: fires shown, hectares burned, largest fire, peak month",
+      "Fires-by-cause and fires-by-month charts",
+    ],
     nextMilestone:
-      "Charts by cause/month and a machine-learning fire-risk prediction.",
+      "A machine-learning fire-risk prediction model trained on the historical data.",
     tags: ["Python", "Flask", "React", "Leaflet.js", "Gov. of Alberta data"],
     links: {
       live: null, // ⚠️ PENDING: live URL
@@ -142,9 +185,25 @@ export const projects: Project[] = [
     slug: "northrise-digital",
     featured: false,
     title: "Northrise Digital",
+    category: "Studio",
     meta: "Agency Website · Founder",
     description:
       "My studio's site — a multi-page build with a custom JavaScript chatbot, scroll animations, and a client portfolio. The business behind everything else here.",
+    year: "2025 — Present",
+    role: "Founder · Designer · Developer",
+    status: "Live",
+    overview: [
+      "Northrise Digital is the web studio I founded at 16 to build websites for local Alberta businesses. This is its own site — the storefront for everything else I do.",
+      "It's a multi-page build with a custom JavaScript chatbot, scroll animations, and a portfolio of client work. I handle the whole engagement end to end: design, build, deployment, custom domains, and analytics.",
+      "Running a real studio taught me things tutorials can't — writing proposals, setting deadlines, and shipping work that a business depends on.",
+    ],
+    features: [
+      "Multi-page site designed and built from scratch",
+      "Custom JavaScript chatbot",
+      "Scroll animations and a client portfolio",
+      "SEO setup with Google Analytics and Search Console",
+      "Deployed on Vercel with a custom domain",
+    ],
     tags: ["HTML/CSS", "JavaScript", "SEO", "Vercel"],
     links: {
       live: "https://northrisedigital.ca",
@@ -157,9 +216,24 @@ export const projects: Project[] = [
     slug: "real-men-barbershop",
     featured: false,
     title: "Real Men Barbershop",
+    category: "Client work",
     meta: "Client Project · Live Business Site",
     description:
       "A full client delivery: design, build, custom-domain DNS setup, and deployment for a local barbershop. A real business runs on this site.",
+    year: "2025",
+    role: "Design · Build · Launch",
+    status: "Delivered",
+    overview: [
+      "A local barbershop needed a real online presence — not a template, a site that matched their brand and brought customers in.",
+      "I delivered the full engagement: design, build, custom-domain DNS setup, and deployment. The site is responsive, fast, and easy for the owner to point customers to.",
+      "This was one of my first paid client projects through Northrise Digital, and the one that proved the studio could deliver end to end.",
+    ],
+    features: [
+      "Complete design-to-deployment client delivery",
+      "Custom domain with DNS setup",
+      "Fully responsive layout",
+      "Built for a real, operating business",
+    ],
     tags: ["Client work", "DNS", "Responsive"],
     links: {
       live: null, // ⚠️ PENDING: live URL
@@ -168,21 +242,6 @@ export const projects: Project[] = [
     imageAlt: "Real Men Barbershop website",
     tint: ["#1a1208", "#eab308"],
   },
-  {
-    slug: "sigiri-ceylon-foods",
-    featured: false,
-    title: "Sigiri Ceylon Foods",
-    meta: "Client Project · Restaurant Site",
-    description:
-      "A restaurant website with a two-part menu system, built from a full spec sheet and pre-launch checklist — run like a professional client engagement.",
-    tags: ["Client work", "Menu system", "Responsive"],
-    links: {
-      live: null, // ⚠️ PENDING: live URL
-    },
-    image: null, // ⚠️ PENDING: screenshot
-    imageAlt: "Sigiri Ceylon Foods restaurant website",
-    tint: ["#14210f", "#22c55e"],
-  },
 ];
 
 // ============================================================
@@ -190,10 +249,15 @@ export const projects: Project[] = [
 // ============================================================
 
 export const studio = {
-  eyebrow: "NORTHRISE DIGITAL",
-  headline: "I also build for clients.",
+  badge: "Northrise Digital — My Studio",
+  /** \n = line break */
+  headline: "I ALSO BUILD\nFOR CLIENTS.",
   body: "Northrise Digital is my studio for client work — custom websites designed, built, and launched from start to finish. It's where I turn ideas into a real online presence for local businesses.",
+  /** The mono ticker chips inside the panel */
+  chips: ["3 client sites shipped", "Founded at 16", "Design → Launch"],
   cta: { label: "Visit Northrise", href: "https://northrisedigital.ca" },
+  /** The giant ghost word drifting across the panel */
+  ghostWord: "NORTHRISE",
 };
 
 // ============================================================
@@ -201,8 +265,10 @@ export const studio = {
 // ============================================================
 
 export const about = {
-  eyebrow: "02 / ABOUT",
-  headline: "The short version.",
+  badge: "About me",
+  /** Two heading lines — first renders dark, second gray */
+  headlineTop: "WHO IS",
+  headlineBottom: "DIHAIN.",
   paragraphs: [
     "I'm Dihain — a 17-year-old developer, designer, and founder based in Alberta.",
     "I grew up around the idea that building something of your own matters, so I started teaching myself how to code and create. Now I spend my time building websites, exploring AI tools, and shipping projects that actually go live.",
@@ -210,12 +276,14 @@ export const about = {
   ],
   /** The accent pull-quote that closes the section */
   pullQuote: "I'm not waiting to be “ready.” I'm already building.",
-  /** The quick-facts glass card */
+  /** Caption bar under the portrait polaroid */
+  portraitCaption: { title: "Dihain", category: "Founder" },
+  /** The gray fact cards */
   facts: [
-    { label: "AGE", value: "17" },
-    { label: "BASE", value: "Alberta, Canada" },
-    { label: "ROLE", value: "Student · Developer · Founder" },
-    { label: "OFF-SCREEN", value: "Gym · Cricket · Learning" },
+    { label: "Age:", value: "17" },
+    { label: "Base:", value: "Alberta, Canada" },
+    { label: "Role:", value: "Student · Developer · Founder" },
+    { label: "Off-screen:", value: "Gym · Cricket · Learning" },
   ],
   /** Animated counters (must stay literally true) */
   stats: [
@@ -223,6 +291,25 @@ export const about = {
     { value: 20, suffix: "yrs", label: "of Alberta wildfire data mapped" },
     { value: 16, suffix: "", label: "the age I founded Northrise Digital" },
   ],
+  cta: { label: "More about me", route: "/about" },
+};
+
+// ============================================================
+// ABOUT PAGE (/about — the full story, still growing)
+// ============================================================
+
+export const aboutPage = {
+  brand: "DIHAIN®",
+  title: "ABOUT ME",
+  stamp: "©2026",
+  scrollNote: "[Scroll to Explore]",
+  pill: "The full story",
+  /** Shown while the rest of the page is being written */
+  wipNote: "This page is still growing — more chapters coming soon.",
+  ctas: {
+    work: { label: "See my work", target: "/#work" },
+    talk: { label: "Let's talk", route: "/contact" },
+  },
 };
 
 // ============================================================
@@ -230,7 +317,7 @@ export const about = {
 // ============================================================
 
 export const toolkit = {
-  eyebrow: "03 / TOOLKIT",
+  eyebrow: "02 / TOOLKIT",
   headline: "What I build with.",
   groups: [
     { title: "Frontend", items: ["React", "Next.js", "Tailwind", "Framer Motion"] },
@@ -252,7 +339,7 @@ export const ticker =
 // ============================================================
 
 export const contact = {
-  eyebrow: "04 / CONTACT",
+  eyebrow: "03 / CONTACT",
   headline: "Let's build something.",
   body: "A project, an idea, or just a conversation — I'm open to it.",
   /** EDIT: swap this address any time */
@@ -269,17 +356,79 @@ export const contact = {
 };
 
 // ============================================================
-// FOOTER
+// CONTACT PAGE (/contact — every "Let's talk" button goes here)
+// ============================================================
+
+export const contactPage = {
+  /** Small brand mark top-left */
+  brand: "DIHAIN®",
+  /** The giant headline */
+  title: "CONTACT ME",
+  stamp: "©2026",
+  scrollNote: "[Scroll to Explore]",
+  /** "Ready to start?" block */
+  readyPill: "Ready to start?",
+  heading: "GET IN\nTOUCH",
+  ctaLabel: "Email me",
+  /** The two gray info cards on the right */
+  infoCards: [
+    { label: "Based in:", value: "Sherwood Park,\nAlberta, Canada" },
+    { label: "Open to:", value: "Projects · Opportunities\n· Questions" },
+  ],
+  /** The dark form panel */
+  form: {
+    heading: "SEND A MESSAGE",
+    /**
+     * ⚠️ Optional: a Formspree endpoint like
+     * "https://formspree.io/f/abcdwxyz". While null, the form
+     * opens the visitor's email app instead (works everywhere,
+     * no signup needed).
+     */
+    endpoint: null as PendingUrl,
+    fields: {
+      firstName: { label: "First name", placeholder: "Jane" },
+      lastName: { label: "Last name", placeholder: "Smith" },
+      email: { label: "Email", placeholder: "jane@example.com" },
+      message: { label: "Message", placeholder: "Tell me about your project, idea, or question…" },
+    },
+    submitLabel: "Send message",
+    note: "This opens your email app with the message ready to send.",
+    successMessage: "Got it — I'll reply soon.",
+  },
+  /** Closing block under the form */
+  focus:
+    "Focused on building clean, useful websites and AI projects that help people and businesses stand out.",
+};
+
+// ============================================================
+// FOOTER (the big template-style footer on every page)
 // ============================================================
 
 export const footer = {
+  /** Link columns. `to` = in-site route/anchor · `href` = external */
+  columns: [
+    {
+      title: "Navigation",
+      links: [
+        { label: "Home", to: "/" },
+        { label: "Work", to: "/#work" },
+        { label: "About", to: "/about" },
+        { label: "Contact", to: "/contact" },
+      ],
+    },
+    {
+      title: "Elsewhere",
+      links: [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/dihainperera/" as PendingUrl },
+        { label: "GitHub", href: null as PendingUrl }, // ⚠️ PENDING
+        { label: "Northrise Digital", href: "https://northrisedigital.ca" as PendingUrl },
+      ],
+    },
+  ],
+  /** The giant wordmark bottom-right */
+  wordmark: "Dihain",
   /** {year} is filled in automatically so it never goes stale */
   copyrightTemplate: "© {year} Dihain — Built in Alberta, Canada.",
-  links: [
-    { label: "Northrise Digital", href: "https://northrisedigital.ca" as PendingUrl },
-    { label: "GitHub", href: null as PendingUrl }, // ⚠️ PENDING
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/dihainperera/" as PendingUrl },
-  ],
   backToTopLabel: "Back to top",
 };
 
