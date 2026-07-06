@@ -1,0 +1,161 @@
+/* ============================================================
+ *  index.css — THEME TOKENS + GLOBAL STYLES
+ * ============================================================
+ *  Want to re-skin the whole site? Edit the @theme block below.
+ *  - Change --color-accent to swap the accent color everywhere.
+ *  - Fonts are loaded in index.html (Google Fonts link).
+ * ============================================================ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- COLORS (edit these to re-theme the site) ---------- */
+  --color-bg: #0b0b10; /* page background (near-black) */
+  --color-surface: #14141c; /* card / panel background     */
+  --color-ink: #f5f5f7; /* main text                   */
+  --color-muted: #a3a3b2; /* secondary text              */
+  --color-accent: #ff5a1f; /* THE accent (ember orange)   */
+  --color-accent-soft: #ff8a5c; /* lighter accent for glows    */
+  --color-ember-1: #c94e1e; /* hero background gradient top (burnt orange) */
+  --color-ember-2: #9e3910; /* hero background gradient bottom */
+  --color-line: rgb(255 255 255 / 0.08); /* hairline borders */
+
+  /* ---- FONTS (Geist — same family as the Portfoliob template) */
+  --font-display: "Geist", system-ui, sans-serif; /* giant hero name (weight set below) */
+  --font-heading: "Geist", system-ui, sans-serif; /* section headlines */
+  --font-sans: "Geist", system-ui, sans-serif; /* body copy */
+  --font-mono: "Geist Mono", ui-monospace, monospace; /* labels / eyebrows */
+}
+
+@layer base {
+  html {
+    /* Lenis (smooth scroll) drives scrolling — keep native behavior off */
+    scroll-behavior: auto;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    @apply bg-accent text-bg;
+  }
+
+  /* Thin dark scrollbar so the site feels finished edge-to-edge */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26262f;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a46;
+  }
+}
+
+/* Recommended Lenis styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@layer components {
+  /* Display text (giant name, ghost word, counters) is Geist at
+     its heaviest weight — this rides along with the .font-display
+     utility so components don't repeat it */
+  .font-display {
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  /* Frosted glass panel — used for nav, cards, chips */
+  .glass {
+    background: rgb(255 255 255 / 0.04);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Hollow/outlined display text (watermarks) */
+  .text-outline {
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.14);
+    color: transparent;
+  }
+
+  /* The burnt-orange hero backdrop (like the Portfoliob template) */
+  .hero-ember {
+    background: linear-gradient(
+      165deg,
+      var(--color-ember-1) 0%,
+      var(--color-ember-2) 100%
+    );
+  }
+
+  /* Fades the hero portrait's edges into the orange backdrop so the
+     photo's rectangular border disappears */
+  .portrait-mask {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, black 7%, black 70%, transparent 98%),
+      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, black 7%, black 70%, transparent 98%),
+      linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Faint blueprint grid behind the hero, faded at the edges */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(
+      ellipse 90% 70% at 50% 40%,
+      black 25%,
+      transparent 78%
+    );
+    -webkit-mask-image: radial-gradient(
+      ellipse 90% 70% at 50% 40%,
+      black 25%,
+      transparent 78%
+    );
+  }
+
+  /* Infinite marquee (the "currently building" ticker) */
+  .marquee-track {
+    animation: marquee 36s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Soft film-grain so large dark areas don't look flat */
+  .noise {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}

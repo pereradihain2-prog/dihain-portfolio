@@ -2,140 +2,62 @@
  * ============================================================
  *  site.ts — SINGLE SOURCE OF TRUTH for all site content
  * ============================================================
- *  Every word, link, number, project, and label on the site
- *  lives in this one file. Components only render what's here.
+ *  Every word, link, project, and label on the site lives in
+ *  this one file. Components only render what's here.
  *
- *  HOW TO EDIT (see EDITING-GUIDE.md for the full walkthrough):
- *  - Change any wording → edit the string here, save, done.
+ *  HOW TO EDIT:
+ *  - Change wording → edit the string, save. Done.
  *  - Add a project → add ONE object to `projects` below.
  *  - A link you don't have yet → leave it `null`. The site
- *    renders it as a visibly disabled "coming soon" element,
+ *    renders it as a visibly disabled "soon" element,
  *    never a dead link.
- *
- *  Copy source: SITE-COPY.md (approved). Honesty rules:
- *  COPYWRITING.md. Do not add hype words (expert/advanced/
- *  mastery) — everything here must survive a 60-second
- *  scholarship-interview follow-up question.
+ *  - Colors / fonts live in src/index.css (@theme block).
  * ============================================================
  */
 
-/**
- * A URL that may not exist yet.
- * `null` = ⚠️ PENDING → renders as a disabled control with a
- * "coming soon" tooltip. NEVER replace with "#" or a guess.
- */
+/** A URL that may not exist yet. null = renders disabled with a "soon" tag. */
 export type PendingUrl = string | null;
 
-/** A text value Dihain still needs to supply. */
-export type PendingText = string | null;
-
-export interface SocialLink {
-  /** Visible label, e.g. "LinkedIn" */
-  label: string;
-  /** Real URL or null (⚠️ PENDING → disabled + "coming soon") */
-  href: PendingUrl;
-  /** Which icon the UI shows */
-  icon: "linkedin" | "github" | "email";
-}
-
-export interface NavLink {
-  label: string;
-  /** In-page anchor, e.g. "#about" */
-  anchor: string;
-}
-
-export interface Stat {
-  /** The number the speedometer counter sweeps up to */
-  value: number;
-  /** One-sentence label under the number */
-  label: string;
-}
-
 export interface Project {
-  /** Unique id, used for keys and anchor targets */
+  /** Unique id used for React keys */
   slug: string;
-  /** true → renders as the wide cinematic featured card */
+  /** true → gets the FEATURED badge + slightly richer card */
   featured: boolean;
   title: string;
-  /** Small mono line above the title, e.g. "Client Project · Live Business Site" */
+  /** Small mono line above the title, e.g. "Client Project · Live Site" */
   meta: string;
-  /** 1–2 sentences: what it does + why it's real (COPYWRITING.md) */
+  /** 1–2 sentences: what it is + why it's real. */
   description: string;
-  /**
-   * Planned work, shown clearly labelled as "Next milestone" —
-   * never phrased as if it already exists (honesty rule #4).
-   */
+  /** Planned work — always shown labelled "Next milestone", never as done. */
   nextMilestone?: string;
-  /** Tech tags rendered as mono chips */
   tags: string[];
   links: {
     live: PendingUrl;
-    /** undefined = this project has no GitHub link at all; null = ⚠️ PENDING */
+    /** omit = no GitHub for this project; null = link coming soon */
     github?: PendingUrl;
   };
   /**
-   * Path under /public, e.g. "/images/wildfire.png".
-   * null = ⚠️ PENDING → card shows a styled "Screenshot coming soon" plate.
+   * Screenshot path under /public, e.g. "/images/wildfire.png".
+   * null = card shows a styled placeholder plate instead.
    */
-  image: PendingText;
-  /** Alt text for the screenshot (required once image exists) */
+  image: string | null;
   imageAlt: string;
+  /** Two colors for the placeholder plate gradient (any CSS colors). */
+  tint: [string, string];
 }
-
-export interface SkillGroup {
-  title: string;
-  items: string[];
-}
-
-export interface EducationCard {
-  /** e.g. "2024 — Present" */
-  when: string;
-  title: string;
-  detail: string;
-  /** Extra detail Dihain still owes (school name etc.) — null until provided */
-  pendingDetail: PendingText;
-  /**
-   * Placeholder shown while pendingDetail is null. Omit on cards
-   * that owe nothing.
-   */
-  pendingPlaceholder?: string;
-}
-
-// ============================================================
-// IDENTITY
-// ============================================================
-
-export const identity = {
-  firstName: "Dihain",
-  lastName: "Perera",
-  fullName: "Dihain Perera",
-  /** Hero display name (Anton, uppercase) */
-  heroName: "DIHAIN PERERA",
-  // EDIT: role line — approved main option. Alternates from SITE-COPY.md:
-  //   (alt A) "Student Developer · Founder, Northrise Digital"
-  //   (alt B) "Builder · Founder · Alberta"
-  role: "Developer & Founder",
-  /** Mono line near the hero name */
-  heroRoleLine: "DEVELOPER & FOUNDER — ALBERTA, CANADA",
-  location: "Sherwood Park, Alberta, Canada",
-  /** Decision already made: age IS shown on the site */
-  age: 17,
-} as const;
 
 // ============================================================
 // NAV
 // ============================================================
 
-export const nav: { links: NavLink[]; cta: NavLink } = {
+export const nav = {
+  logo: "Dihain",
   links: [
-    { label: "Home", anchor: "#home" },
+    { label: "Work", anchor: "#work" },
     { label: "About", anchor: "#about" },
-    { label: "Projects", anchor: "#projects" },
-    { label: "Skills", anchor: "#skills" },
-    { label: "Education", anchor: "#education" },
+    { label: "Toolkit", anchor: "#toolkit" },
   ],
-  /** Rendered as the accent (racing red) button in the nav */
-  cta: { label: "Contact", anchor: "#contact" },
+  cta: { label: "Let's talk", anchor: "#contact" },
 };
 
 // ============================================================
@@ -143,99 +65,58 @@ export const nav: { links: NavLink[]; cta: NavLink } = {
 // ============================================================
 
 export const hero = {
-  /**
-   * Left intro block. Split into three parts so the single
-   * racing-red accent word renders without dangerouslySetInnerHTML.
-   * Reads: "I'm a 17-year-old developer who builds real products —
-   * client websites and AI tools built on real-world data, not
-   * classroom demos." — with "real" as THE accent word.
-   */
-  intro: {
-    beforeAccent: "I'm a 17-year-old developer who builds ",
-    accentWord: "real",
-    afterAccent:
-      " products — client websites and AI tools built on real-world data, not classroom demos.",
-  },
-  /** Right block — current focus */
-  currentFocus:
-    "Right now I'm building the Alberta Wildfire Tracker: an interactive platform mapping 20 years of Government of Alberta fire data.",
-  primaryCta: { label: "View my work", anchor: "#projects" },
+  eyebrow: "Student · Developer · Builder",
+  /** The uppercase statement block on the left (\n = line break) */
+  statement: "Seventeen. Self-taught.\nBuilding real things.",
+  subline:
+    "I design and develop websites, AI projects, and digital experiences that help people and businesses stand out.",
+  primaryCta: { label: "See my work", anchor: "#work" },
   ghostCta: { label: "Get in touch", anchor: "#contact" },
-  socials: [
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dihainperera/",
-      icon: "linkedin",
-    },
-    // ⚠️ PENDING: GitHub URL — set href to the real profile URL when ready.
-    { label: "GitHub", href: null, icon: "github" },
-    // ⚠️ PENDING: professional email — set href to "mailto:you@example.com" when ready.
-    { label: "Email", href: null, icon: "email" },
-  ] satisfies SocialLink[],
-  /** Telemetry ticker (mono marquee). Trailing separator is intentional — the loop joins it. */
-  ticker:
-    "SHERWOOD PARK, AB · EST. 2025 · 3 CLIENT SITES SHIPPED · FOUNDED AT 16 · CURRENTLY BUILDING — ALBERTA WILDFIRE ML ·",
+  scrollCue: "Scroll to explore",
+  /** The giant display name at the bottom of the hero */
+  giantName: "DIHAIN",
+  /** The huge ghost word floating behind the portrait */
+  ghostWord: "DIHAIN",
+  /** Small stamp above the giant name */
+  stamp: "©2026",
   /**
-   * Hero portrait. null = ⚠️ PENDING → hero renders a styled placeholder plate.
-   * EDIT: when ready, drop the file in /public/images/ and set e.g. "/images/portrait.jpg"
+   * Hero portrait (shows behind the giant name, like the template).
+   * ⚠️ TEMPORARY: current file is cropped from a photo of a screen —
+   * replace public/images/dihain.jpg with the original photo for
+   * full sharpness. null = no portrait.
    */
-  portrait: null as PendingText,
-  portraitAlt: "Portrait of Dihain Perera",
-};
-
-// ============================================================
-// STATS BAR
-// ============================================================
-
-export const stats: Stat[] = [
-  {
-    // EDIT: ⚠️ confirm this count is accurate before launch (must be literally true).
-    value: 3,
-    label: "Client websites designed, built, and shipped through my agency.",
-  },
-  {
-    value: 20,
-    label: "Years of Government of Alberta wildfire data mapped in my tracker.",
-  },
-  {
-    value: 16,
-    label: "The age I founded my web agency and landed my first paying client.",
-  },
-];
-
-// ============================================================
-// ABOUT
-// ============================================================
-
-export const about = {
-  eyebrow: { number: "01", label: "ABOUT" },
-  headline: "Building real things, not just school projects.",
-  lede: "Most students learn to code from tutorials. I learned by shipping — building websites for real businesses and turning public data into tools people can actually use.",
-  blocks: [
-    "I'm a Grade 12 student in Sherwood Park, Alberta. At 16 I founded Northrise Digital, a web design agency for local businesses, and delivered client sites end to end — design, build, deployment, domains, and analytics.",
-    "I don't come from a computer science background. I build with modern AI tools to move fast, then dig into how things actually work so I understand what I ship. Learning by building is the whole point.",
+  portrait: "/images/dihain.jpg" as string | null,
+  portraitAlt: "Dihain",
+  /** Floating white cards (desktop only) — edit or remove freely */
+  chips: [
+    { label: "Northrise Digital", sub: "/ my studio" },
+    { label: "Now building", sub: "Alberta Wildfire Tracker" },
   ],
-  headedCard: {
-    title: "Where I'm headed:",
-    body: "studying computer science in Canada, building at the intersection of AI and real-world problems, and eventually founding something that matters at scale.",
+  /** The dark "Let's Talk" card bottom-right (desktop only) */
+  talkCard: {
+    title: "Let's Talk",
+    name: "Dihain",
+    role: "Developer & Founder",
+    anchor: "#contact",
   },
-  /**
-   * About photo. null = ⚠️ PENDING → styled "Photo coming soon" plate.
-   * EDIT: drop the file in /public/images/ and set e.g. "/images/about.jpg"
-   */
-  photo: null as PendingText,
-  photoAlt: "Dihain Perera",
 };
 
 // ============================================================
-// PROJECTS
-// EDIT: to add a project, add ONE object to this array — the
-// card renders automatically. featured: true = the wide card.
+// MANIFESTO (the scroll-lit intro statement)
+// Words wrapped in *asterisks* render in the accent color.
 // ============================================================
 
-export const projectsSection = {
-  eyebrow: { number: "02", label: "SELECTED WORK" },
-  headline: "Projects that speak for themselves.",
+export const manifesto =
+  "Most people my age are still figuring out where to begin. I already *started.* I taught myself to build websites, create AI projects, and ship work that lives online — not just ideas, but *real* *things* people can use.";
+
+// ============================================================
+// WORK — add a project = add ONE object here.
+// ============================================================
+
+export const workSection = {
+  eyebrow: "01 / WORK",
+  headline: "What I'm working on.",
+  hint: "Scroll — the shelf slides sideways",
 };
 
 export const projects: Project[] = [
@@ -246,17 +127,16 @@ export const projects: Project[] = [
     meta: "AI & Data Platform · Flask + React",
     description:
       "An interactive platform mapping 20 years of Government of Alberta wildfire data (2006–2025) — a Leaflet.js map with color-coded fire markers, a year filter, and live statistics.",
-    // Honesty rule: the ML prediction is PLANNED, not done — always labelled "Next milestone".
     nextMilestone:
-      "charts by cause/month and a machine-learning fire-risk prediction.",
+      "Charts by cause/month and a machine-learning fire-risk prediction.",
     tags: ["Python", "Flask", "React", "Leaflet.js", "Gov. of Alberta data"],
     links: {
-      live: null, // ⚠️ PENDING: Wildfire Tracker live URL
-      github: null, // ⚠️ PENDING: Wildfire Tracker GitHub URL
+      live: null, // ⚠️ PENDING: live URL
+      github: null, // ⚠️ PENDING: GitHub URL
     },
-    image: null, // ⚠️ PENDING: screenshot → /public/images/
-    imageAlt:
-      "Alberta Wildfire Tracker — interactive map of Alberta wildfire data",
+    image: "/images/wildfire.jpg",
+    imageAlt: "Alberta Wildfire Tracker — interactive map of wildfire data",
+    tint: ["#3a1408", "#ff5a1f"],
   },
   {
     slug: "northrise-digital",
@@ -264,14 +144,14 @@ export const projects: Project[] = [
     title: "Northrise Digital",
     meta: "Agency Website · Founder",
     description:
-      "My agency's site — a multi-page build with a custom JavaScript chatbot, scroll animations, and a client portfolio. The business behind everything else here.",
+      "My studio's site — a multi-page build with a custom JavaScript chatbot, scroll animations, and a client portfolio. The business behind everything else here.",
     tags: ["HTML/CSS", "JavaScript", "SEO", "Vercel"],
     links: {
       live: "https://northrisedigital.ca",
-      github: null, // ⚠️ PENDING: GitHub URL (or delete this line if the repo stays private)
     },
-    image: null, // ⚠️ PENDING: screenshot → /public/images/
+    image: null, // ⚠️ PENDING: screenshot
     imageAlt: "Northrise Digital agency website homepage",
+    tint: ["#0a1a2e", "#3b82f6"],
   },
   {
     slug: "real-men-barbershop",
@@ -282,10 +162,11 @@ export const projects: Project[] = [
       "A full client delivery: design, build, custom-domain DNS setup, and deployment for a local barbershop. A real business runs on this site.",
     tags: ["Client work", "DNS", "Responsive"],
     links: {
-      live: null, // ⚠️ PENDING: Real Men Barbershop live URL
+      live: null, // ⚠️ PENDING: live URL
     },
-    image: null, // ⚠️ PENDING: screenshot → /public/images/
+    image: null, // ⚠️ PENDING: screenshot
     imageAlt: "Real Men Barbershop website",
+    tint: ["#1a1208", "#eab308"],
   },
   {
     slug: "sigiri-ceylon-foods",
@@ -296,144 +177,95 @@ export const projects: Project[] = [
       "A restaurant website with a two-part menu system, built from a full spec sheet and pre-launch checklist — run like a professional client engagement.",
     tags: ["Client work", "Menu system", "Responsive"],
     links: {
-      live: null, // ⚠️ PENDING: Sigiri Ceylon Foods live URL
+      live: null, // ⚠️ PENDING: live URL
     },
-    image: null, // ⚠️ PENDING: screenshot → /public/images/
+    image: null, // ⚠️ PENDING: screenshot
     imageAlt: "Sigiri Ceylon Foods restaurant website",
+    tint: ["#14210f", "#22c55e"],
   },
 ];
 
 // ============================================================
-// SKILLS
-// EDIT: cut anything from these lists you couldn't explain if
-// asked. Better to list 4 you know than 6 you don't — trimming
-// = more credible (SITE-COPY.md note).
+// STUDIO (Northrise banner)
 // ============================================================
 
-export const skillsSection = {
-  eyebrow: { number: "03", label: "TOOLKIT" },
-  headline: "The stack I build with.",
+export const studio = {
+  eyebrow: "NORTHRISE DIGITAL",
+  headline: "I also build for clients.",
+  body: "Northrise Digital is my studio for client work — custom websites designed, built, and launched from start to finish. It's where I turn ideas into a real online presence for local businesses.",
+  cta: { label: "Visit Northrise", href: "https://northrisedigital.ca" },
 };
-
-export const skills: SkillGroup[] = [
-  {
-    title: "AI & Data",
-    items: [
-      "Python",
-      "Flask",
-      "Data visualization",
-      "REST APIs",
-      "Leaflet.js",
-      "Prompt engineering",
-    ],
-  },
-  {
-    title: "Web Development",
-    items: [
-      "HTML / CSS",
-      "JavaScript",
-      "React",
-      "Next.js",
-      "Bootstrap 5",
-      "Responsive design",
-    ],
-  },
-  {
-    title: "Tools & Workflow",
-    items: [
-      "Git / GitHub",
-      "Vercel",
-      "AI-assisted development",
-      "Google Analytics",
-      "Search Console",
-      "SEO basics",
-    ],
-  },
-];
 
 // ============================================================
-// EDUCATION
+// ABOUT
 // ============================================================
 
-export const educationSection = {
-  eyebrow: { number: "04", label: "EDUCATION" },
-  headline: "Where I'm learning.",
+export const about = {
+  eyebrow: "02 / ABOUT",
+  headline: "The short version.",
+  paragraphs: [
+    "I'm Dihain — a 17-year-old developer, designer, and founder based in Alberta.",
+    "I grew up around the idea that building something of your own matters, so I started teaching myself how to code and create. Now I spend my time building websites, exploring AI tools, and shipping projects that actually go live.",
+    "When I'm not building, I'm usually in the gym, on the cricket pitch, or learning something new.",
+  ],
+  /** The accent pull-quote that closes the section */
+  pullQuote: "I'm not waiting to be “ready.” I'm already building.",
+  /** The quick-facts glass card */
+  facts: [
+    { label: "AGE", value: "17" },
+    { label: "BASE", value: "Alberta, Canada" },
+    { label: "ROLE", value: "Student · Developer · Founder" },
+    { label: "OFF-SCREEN", value: "Gym · Cricket · Learning" },
+  ],
+  /** Animated counters (must stay literally true) */
+  stats: [
+    { value: 3, suffix: "", label: "client sites shipped through my studio" },
+    { value: 20, suffix: "yrs", label: "of Alberta wildfire data mapped" },
+    { value: 16, suffix: "", label: "the age I founded Northrise Digital" },
+  ],
 };
 
-export const education: EducationCard[] = [
-  {
-    when: "2024 — Present",
-    title: "High School Diploma (Grade 12)",
-    detail: "Sherwood Park, Alberta.",
-    // ⚠️ PENDING: add school name + (optional) average and relevant courses/clubs.
-    pendingDetail: null,
-    pendingPlaceholder: "School details coming soon",
-  },
-  {
-    when: "2025 — Present",
-    title: "Founder — Northrise Digital",
-    detail:
-      "Self-taught web development through real client work: design, build, deploy, and support for local Alberta businesses.",
-    pendingDetail: null,
-  },
-];
+// ============================================================
+// TOOLKIT
+// ============================================================
 
-export const resume = {
-  label: "Download resume (PDF)",
-  /**
-   * ⚠️ PENDING: place the file at /public/resume.pdf, then set
-   * href to "/resume.pdf". Until then the button renders disabled
-   * with a "coming soon" tooltip.
-   */
-  href: null as PendingUrl,
+export const toolkit = {
+  eyebrow: "03 / TOOLKIT",
+  headline: "What I build with.",
+  groups: [
+    { title: "Frontend", items: ["React", "Next.js", "Tailwind", "Framer Motion"] },
+    { title: "Backend", items: ["Flask", "Node.js"] },
+    { title: "Data", items: ["Leaflet", "Chart.js", "APIs"] },
+    { title: "Ship", items: ["Git", "GitHub", "Vercel"] },
+  ],
 };
+
+// ============================================================
+// TICKER (the scrolling strip — keep the trailing "·")
+// ============================================================
+
+export const ticker =
+  "CURRENTLY BUILDING — ALBERTA WILDFIRE TRACKER · 20 YEARS OF GOV-AB FIRE DATA · FOUNDED NORTHRISE AT 16 · 3 CLIENT SITES SHIPPED · SHERWOOD PARK, ALBERTA ·";
 
 // ============================================================
 // CONTACT
 // ============================================================
 
 export const contact = {
-  eyebrow: { number: "05", label: "CONTACT" },
-  headline: "Let's build something great.",
-  sub: "Whether it's a project, an opportunity, or a question — my inbox is open.",
-  form: {
-    /**
-     * ⚠️ PENDING: Formspree form ID. EDIT: replace null with your
-     * endpoint, e.g. "https://formspree.io/f/abcdwxyz". Until set,
-     * the form renders disabled with a visible "coming soon" note.
-     */
-    endpoint: null as PendingUrl,
-    fields: {
-      name: { label: "Name", error: "Please enter your name." },
-      email: {
-        label: "Email",
-        error: "Please enter a valid email address, like name@example.com.",
-      },
-      message: { label: "Message", error: "Please write a short message." },
-    },
-    submitLabel: "Send message",
-    successMessage: "Got it — I'll reply soon.",
-    /** Shown if the network/Formspree request fails */
-    failMessage:
-      "That didn't send. Please try again in a minute, or reach me through the links here.",
-    /** Shown while the endpoint above is still ⚠️ PENDING */
-    pendingNote:
-      "The form goes live soon — reach me through the direct links instead.",
+  eyebrow: "04 / CONTACT",
+  headline: "Let's build something.",
+  body: "A project, an idea, or just a conversation — I'm open to it.",
+  /** EDIT: swap this address any time */
+  email: "pereradihain2@gmail.com",
+  emailCta: "Email me",
+  linkedin: {
+    label: "View my LinkedIn",
+    href: "https://www.linkedin.com/in/dihainperera/",
   },
-  /** Direct links column — one-click each. null = ⚠️ PENDING → disabled. */
-  directLinks: [
-    // ⚠️ PENDING: professional email — set href to "mailto:you@example.com".
-    { label: "Email", href: null, icon: "email" },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dihainperera/",
-      icon: "linkedin",
-    },
-    // ⚠️ PENDING: GitHub URL.
-    { label: "GitHub", href: null, icon: "github" },
-  ] satisfies SocialLink[],
-  /** Agency link is shown alongside the socials in the contact column */
-  agency: { label: "Agency", href: "https://northrisedigital.ca" },
+  github: {
+    label: "GitHub",
+    href: null as PendingUrl, // ⚠️ PENDING: GitHub profile URL
+  },
 };
 
 // ============================================================
@@ -441,23 +273,20 @@ export const contact = {
 // ============================================================
 
 export const footer = {
-  /** Year is inserted by the component so it never goes stale. */
-  copyrightTemplate: "© {year} Dihain Perera — Built from scratch in Alberta, Canada.",
+  /** {year} is filled in automatically so it never goes stale */
+  copyrightTemplate: "© {year} Dihain — Built in Alberta, Canada.",
+  links: [
+    { label: "Northrise Digital", href: "https://northrisedigital.ca" as PendingUrl },
+    { label: "GitHub", href: null as PendingUrl }, // ⚠️ PENDING
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/dihainperera/" as PendingUrl },
+  ],
   backToTopLabel: "Back to top",
 };
 
 // ============================================================
-// SEO / META
+// PRELOADER
 // ============================================================
 
-export const seo = {
-  title: "Dihain Perera — Developer & Founder | Alberta",
-  description:
-    "17-year-old developer and founder of Northrise Digital, building AI tools and websites for real clients in Alberta, Canada.",
-  /**
-   * ⚠️ PENDING: the site's public URL — set this right after the
-   * first Vercel deploy (e.g. "https://your-project.vercel.app",
-   * later the custom domain). Powers canonical/OG URLs + sitemap.
-   */
-  siteUrl: null as PendingUrl,
+export const preloader = {
+  label: "DIHAIN — PORTFOLIO",
 };

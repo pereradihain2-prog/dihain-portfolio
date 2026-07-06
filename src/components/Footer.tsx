@@ -1,29 +1,37 @@
+/**
+ * Footer — copyright (year auto-updates), external links, back-to-top.
+ */
 import { footer } from "@/content/site";
-import Container from "@/components/ui/Container";
-import LazyLottie from "@/components/ui/LazyLottie";
+import { PendingLink } from "@/components/ui/PendingLink";
 
-/** Footer — copyright, back-to-top, and the tiny car drive-by. */
-export default function Footer() {
-  const copyright = footer.copyrightTemplate.replace(
-    "{year}",
-    String(new Date().getFullYear())
-  );
+export function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-carbon">
-      <Container>
-        {/* Lottie #2 of 3: the car drives across once when the footer enters view */}
-        <LazyLottie src="/lottie/car.json" restFrame="last" className="w-full pt-6" />
-        <div className="flex flex-col items-center justify-between gap-4 pb-10 pt-4 sm:flex-row">
-          <p className="text-sm text-titanium">{copyright}</p>
-          <a
-            href="#home"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-paper transition-colors duration-300 ease-engine hover:text-racing-hi"
-          >
-            {footer.backToTopLabel} <span aria-hidden="true">↑</span>
-          </a>
+    <footer className="border-t border-line">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row">
+        <p className="font-mono text-xs tracking-wider text-muted">
+          {footer.copyrightTemplate.replace("{year}", String(year))}
+        </p>
+
+        <div className="flex items-center gap-6">
+          {footer.links.map((link) => (
+            <PendingLink key={link.label} href={link.href} className="text-xs">
+              {link.label}
+            </PendingLink>
+          ))}
         </div>
-      </Container>
+
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="group flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-muted transition-colors hover:text-accent"
+        >
+          {footer.backToTopLabel.toUpperCase()}
+          <span aria-hidden className="transition-transform duration-300 group-hover:-translate-y-1">
+            ↑
+          </span>
+        </button>
+      </div>
     </footer>
   );
 }

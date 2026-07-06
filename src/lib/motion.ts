@@ -1,50 +1,41 @@
-import type { Variants } from "framer-motion";
-
 /**
- * Central motion library (ANIMATION.md). Every animated component
- * imports these — no one-off inline animations scattered around.
- *
- * Signature easing: fast launch, smooth settle — like a car
- * accelerating then holding a gear. Use everywhere unless noted.
+ * motion.ts — shared animation values so every section moves the same way.
+ * Tweak EASE / durations here and the whole site follows.
  */
-export const EASE_ENGINE = [0.22, 1, 0.36, 1] as const;
+import type { Variants } from "motion/react";
 
-/** Scroll reveals fire once, slightly before fully in view. */
-export const viewportOnce = { once: true, margin: "-10% 0px" } as const;
+/** The site's signature ease — fast start, soft landing. */
+export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/**
- * Standard scroll reveal: fade up 24px. Pass a delay (seconds)
- * via the motion component's `custom` prop when sequencing.
- */
+/** Fade + rise. Used by <Reveal> and most staggered children. */
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number = 0) => ({
+  hidden: { opacity: 0, y: 36 },
+  show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: EASE_ENGINE, delay },
-  }),
+    transition: { duration: 0.8, ease: EASE },
+  },
 };
+
+/** Parent container that staggers its children's `fadeUp`. */
+export const staggerParent = (stagger = 0.09, delay = 0): Variants => ({
+  hidden: {},
+  show: {
+    transition: { staggerChildren: stagger, delayChildren: delay },
+  },
+});
 
 /**
- * Reduced-motion fallback for EVERY animation: a simple 200ms
- * fade, no movement (ANIMATION.md — reduced motion is law).
+ * Smooth-scroll to an in-page anchor like "#work".
+ * Uses Lenis when it's running, native smooth scroll otherwise.
  */
-export const fade: Variants = {
-  hidden: { opacity: 0 },
-  visible: (delay: number = 0) => ({
-    opacity: 1,
-    transition: { duration: 0.2, delay },
-  }),
-};
-
-/** Container that staggers its children 60ms apart. */
-export const stagger: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
-};
-
-/** The racing line: width 0 → full, drawn left to right (~0.6s). */
-export const drawLine: Variants = {
-  hidden: { scaleX: 0 },
-  visible: { scaleX: 1, transition: { duration: 0.6, ease: EASE_ENGINE } },
-};
+export function scrollToAnchor(anchor: string) {
+  const el = document.querySelector(anchor);
+  if (!el) return;
+  const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element, o?: object) => void } }).__lenis;
+  if (lenis) {
+    lenis.scrollTo(el, { offset: -72, duration: 1.4 });
+  } else {
+    el.scrollIntoView({ behavior: "smooth" });
+  }
+}

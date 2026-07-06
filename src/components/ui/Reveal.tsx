@@ -1,30 +1,30 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-import { fade, fadeUp, viewportOnce } from "@/lib/motion";
+/**
+ * Reveal — wrap anything in <Reveal> and it fades/slides in
+ * the first time it scrolls into view. Used across every section.
+ */
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
+import { EASE } from "@/lib/motion";
 
 interface RevealProps {
-  children: React.ReactNode;
-  /** Delay in seconds (for simple sequencing) */
-  delay?: number;
+  children: ReactNode;
   className?: string;
+  /** Extra delay in seconds (use for manual stagger between siblings) */
+  delay?: number;
+  /** Slide distance in px (0 = pure fade) */
+  y?: number;
 }
 
-/**
- * Scroll reveal wrapper: fades up 24px on enter, fires once.
- * Reduced motion → simple 200ms fade, no movement.
- */
-export default function Reveal({ children, delay = 0, className }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 36 }: RevealProps) {
   const reduced = useReducedMotion();
 
   return (
     <motion.div
       className={className}
-      variants={reduced ? fade : fadeUp}
-      custom={delay}
-      initial="hidden"
-      whileInView="visible"
-      viewport={viewportOnce}
+      initial={{ opacity: 0, y: reduced ? 0 : y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-12% 0px" }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
     >
       {children}
     </motion.div>
