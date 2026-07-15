@@ -1,11 +1,6 @@
 /**
- * ContactPage (/contact) — styled after the Portfoliob contact page:
- *   1. giant "CONTACT ME" headline + ©2026 / scroll note
- *   2. "Ready to start?" → GET IN TOUCH + email button,
- *      with two gray info cards on the right
- *   3. dark SEND A MESSAGE form panel
- * While no form endpoint is set in site.ts, submitting opens the
- * visitor's email app with the message pre-filled.
+ * ContactPage (/contact) — sends via /api/contact (Resend), with a
+ * honeypot field for spam protection.
  */
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
@@ -27,8 +22,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.2em] text-white/60">
-        <span aria-hidden className="text-accent">✳</span>
+      <span className="font-mono text-[11px] tracking-[0.2em] text-white/60">
         {label.toUpperCase()}
       </span>
       <div className="mt-3">{children}</div>
@@ -38,6 +32,8 @@ function Field({
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number, o?: object) => void } }).__lenis;
@@ -45,17 +41,36 @@ export default function ContactPage() {
     else window.scrollTo(0, 0);
   }, []);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending) return;
     const data = new FormData(e.currentTarget);
-    const name = `${data.get("firstName")} ${data.get("lastName")}`.trim();
-    const subject = `Portfolio contact — ${name}`;
-    const body = `${data.get("message")}\n\n— ${name} (${data.get("email")})`;
-    // no endpoint configured → hand off to the visitor's email app
-    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    setError(false);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: data.get("firstName"),
+          lastName: data.get("lastName"),
+          email: data.get("email"),
+          message: data.get("message"),
+          company: data.get("company"),
+        }),
+      });
+
+      if (res.ok) {
+        setSent(true);
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -96,10 +111,9 @@ export default function ContactPage() {
       <div className="mt-24 grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-neutral-600">
-              <span aria-hidden className="text-accent">✳</span>
+            <p className="font-mono text-[11px] tracking-[0.25em] text-muted">
               {contactPage.readyPill.toUpperCase()}
-            </span>
+            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -158,6 +172,16 @@ export default function ContactPage() {
             </p>
           ) : (
             <form onSubmit={onSubmit} className="mx-auto mt-12 max-w-3xl space-y-8">
+              {/* honeypot — bots fill this, humans never see it */}
+              <input
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                aria-hidden="true"
+              />
+
               <div className="grid gap-8 md:grid-cols-2">
                 <Field label={contactPage.form.fields.firstName.label}>
                   <input
@@ -199,10 +223,16 @@ export default function ContactPage() {
               <div className="flex flex-col items-center gap-4 pt-2">
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-accent py-4 font-heading text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_36px_rgb(255_90_31_/_0.4)]"
+                  disabled={sending}
+                  className="w-full rounded-full bg-accent py-4 font-heading text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_36px_rgb(255_90_31_/_0.4)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 disabled:hover:shadow-none"
                 >
-                  {contactPage.form.submitLabel}
+                  {sending ? contactPage.form.sendingLabel : contactPage.form.submitLabel}
                 </button>
+                {error && (
+                  <p role="alert" className="font-mono text-[11px] tracking-wide text-red-400">
+                    {contactPage.form.errorMessage}
+                  </p>
+                )}
                 <p className="font-mono text-[11px] tracking-wide text-white/40">
                   {contactPage.form.note}
                 </p>

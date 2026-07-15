@@ -6,6 +6,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { manifesto } from "@/content/site";
+import { Reveal } from "@/components/ui/Reveal";
 
 function Word({
   word,
@@ -37,11 +38,18 @@ export function Manifesto() {
     offset: ["start 0.85", "end 0.4"],
   });
 
-  const words = manifesto.split(" ");
+  const words = manifesto.text.split(" ");
 
   return (
     <section className="relative mx-auto max-w-4xl px-6 py-32 md:py-44">
-      <div ref={ref}>
+      {/* mono eyebrow, template style — every section opens the same way */}
+      <Reveal>
+        <p className="font-mono text-[11px] tracking-[0.25em] text-muted">
+          {manifesto.badge.toUpperCase()}
+        </p>
+      </Reveal>
+
+      <div ref={ref} className="mt-10">
         <p className="font-heading text-2xl font-semibold leading-snug tracking-tight md:text-4xl md:leading-snug">
           {words.map((word, i) => (
             <Word

@@ -66,7 +66,7 @@ export const nav = {
   links: [
     { label: "Work", target: "#work" },
     { label: "About", target: "/about" },
-    { label: "Toolkit", target: "#toolkit" },
+    { label: "Stack", target: "/stack" },
   ],
   /** The button — goes to the contact PAGE */
   cta: { label: "Let's talk", target: "/contact" },
@@ -112,21 +112,42 @@ export const hero = {
 // Words wrapped in *asterisks* render in the accent color.
 // ============================================================
 
-export const manifesto =
-  "Most people my age are still figuring out where to begin. I already *started.* I taught myself to build websites, create AI projects, and ship work that lives online — not just ideas, but *real* *things* people can use.";
+export const manifesto = {
+  /** The small mono eyebrow above the statement */
+  badge: "Why I build",
+  text: "Most people my age are still figuring out where to begin. I already *started.* I taught myself to build websites, create AI projects, and ship work that lives online — not just ideas, but *real* *things* people can use.",
+};
 
 // ============================================================
 // WORK — add a project = add ONE object here.
 // ============================================================
 
 export const workSection = {
-  /** The small pill above the heading */
+  /** The small mono eyebrow above the heading */
   badge: "Portfolio",
   /** Two heading lines — first renders dark, second gray */
   headlineTop: "MY",
   headlineBottom: "PROJECTS.",
   /** The little cue under the heading */
-  hint: "Click a project to read the full story",
+  hint: "Click a polaroid to read the full story",
+  /** Button under the collage → the all-projects page */
+  allCta: { label: "View all projects", route: "/work" },
+};
+
+// ============================================================
+// WORK PAGE (/work — every project, one wall)
+// ============================================================
+
+export const workPage = {
+  brand: "DIHAIN®",
+  title: "ALL PROJECTS",
+  stamp: "©2026",
+  scrollNote: "[Scroll to Explore]",
+  pill: "The complete collection",
+  /** {count} is filled in automatically */
+  countTemplate: "{count} projects & counting",
+  /** CTA at the bottom of the page */
+  cta: { label: "Have a project in mind?", buttonLabel: "Let's talk", route: "/contact" },
 };
 
 /** Labels used on every project detail page */
@@ -253,11 +274,9 @@ export const studio = {
   /** \n = line break */
   headline: "I ALSO BUILD\nFOR CLIENTS.",
   body: "Northrise Digital is my studio for client work — custom websites designed, built, and launched from start to finish. It's where I turn ideas into a real online presence for local businesses.",
-  /** The mono ticker chips inside the panel */
+  /** The mono chips row under the body */
   chips: ["3 client sites shipped", "Founded at 16", "Design → Launch"],
   cta: { label: "Visit Northrise", href: "https://northrisedigital.ca" },
-  /** The giant ghost word drifting across the panel */
-  ghostWord: "NORTHRISE",
 };
 
 // ============================================================
@@ -313,18 +332,26 @@ export const aboutPage = {
 };
 
 // ============================================================
-// TOOLKIT
+// STACK PAGE (/stack — what I build with)
 // ============================================================
 
 export const toolkit = {
-  eyebrow: "02 / TOOLKIT",
-  headline: "What I build with.",
+  brand: "DIHAIN®",
+  title: "MY STACK",
+  stamp: "©2026",
+  scrollNote: "[Scroll to Explore]",
+  /** The mono line under the headline */
+  hint: "The tools behind every project",
+  /** Mono line under the card grid */
+  footnote: "Always learning — this list keeps growing",
   groups: [
     { title: "Frontend", items: ["React", "Next.js", "Tailwind", "Framer Motion"] },
     { title: "Backend", items: ["Flask", "Node.js"] },
     { title: "Data", items: ["Leaflet", "Chart.js", "APIs"] },
     { title: "Ship", items: ["Git", "GitHub", "Vercel"] },
   ],
+  /** CTA at the bottom of the page */
+  cta: { label: "Want to see these in action?", buttonLabel: "View my work", route: "/work" },
 };
 
 // ============================================================
@@ -339,9 +366,14 @@ export const ticker =
 // ============================================================
 
 export const contact = {
-  eyebrow: "03 / CONTACT",
-  headline: "Let's build something.",
+  /** Live-status line above the headline (renders with a pulsing dot) */
+  availability: "Available for new projects",
+  /** Two heading lines — first renders dark, second gray */
+  headlineTop: "LET'S BUILD",
+  headlineBottom: "SOMETHING.",
   body: "A project, an idea, or just a conversation — I'm open to it.",
+  /** Small label before the direct-email line */
+  emailDirect: "Prefer email?",
   /** EDIT: swap this address any time */
   email: "pereradihain2@gmail.com",
   emailCta: "Email me",
@@ -378,13 +410,6 @@ export const contactPage = {
   /** The dark form panel */
   form: {
     heading: "SEND A MESSAGE",
-    /**
-     * ⚠️ Optional: a Formspree endpoint like
-     * "https://formspree.io/f/abcdwxyz". While null, the form
-     * opens the visitor's email app instead (works everywhere,
-     * no signup needed).
-     */
-    endpoint: null as PendingUrl,
     fields: {
       firstName: { label: "First name", placeholder: "Jane" },
       lastName: { label: "Last name", placeholder: "Smith" },
@@ -392,8 +417,10 @@ export const contactPage = {
       message: { label: "Message", placeholder: "Tell me about your project, idea, or question…" },
     },
     submitLabel: "Send message",
-    note: "This opens your email app with the message ready to send.",
+    sendingLabel: "Sending…",
+    note: "Goes straight to my inbox — I usually reply within a day.",
     successMessage: "Got it — I'll reply soon.",
+    errorMessage: "Something went wrong — please email me directly instead.",
   },
   /** Closing block under the form */
   focus:
@@ -411,8 +438,9 @@ export const footer = {
       title: "Navigation",
       links: [
         { label: "Home", to: "/" },
-        { label: "Work", to: "/#work" },
+        { label: "Work", to: "/work" },
         { label: "About", to: "/about" },
+        { label: "Stack", to: "/stack" },
         { label: "Contact", to: "/contact" },
       ],
     },

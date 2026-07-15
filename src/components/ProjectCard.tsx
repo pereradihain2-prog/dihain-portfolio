@@ -1,8 +1,8 @@
 /**
- * ProjectCard — a white polaroid-style card (like the Portfoliob
- * template): image on top, gray caption bar below with
- * "✳ Title …… /Category". The whole card links to /project/<slug>.
- * Hover: image zooms, a "+" button fades in, card lifts.
+ * ProjectCard — a classic polaroid: even white frame, near-square
+ * photo, thick bottom chin holding the caption ("Title …… /Category").
+ * The whole polaroid links to /project/<slug>.
+ * Hover: photo zooms, a "+" button fades in, the card lifts.
  */
 import { Link } from "react-router-dom";
 import type { Project } from "@/content/site";
@@ -18,13 +18,13 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
     <Link
       to={`/project/${project.slug}`}
       className={cn(
-        "group block rounded-2xl bg-white p-3 shadow-[0_2px_16px_rgb(0_0_0_/_0.06)] transition-all duration-500",
-        "hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgb(0_0_0_/_0.12)]",
+        "group block rounded-[3px] bg-white p-4 shadow-[0_10px_36px_rgb(0_0_0_/_0.13)] transition-all duration-500",
+        "hover:-translate-y-2 hover:shadow-[0_28px_56px_rgb(0_0_0_/_0.18)]",
         className,
       )}
     >
-      {/* --- image / placeholder plate --------------------------- */}
-      <div className="relative aspect-[16/11] overflow-hidden rounded-xl">
+      {/* --- the photo (near-square, like a real polaroid) -------- */}
+      <div className="relative aspect-square overflow-hidden bg-neutral-200">
         {project.image ? (
           <img
             src={project.image}
@@ -42,7 +42,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
           >
             <span
               aria-hidden
-              className="select-none font-display text-[clamp(2.6rem,5vw,4.2rem)] uppercase leading-none opacity-25"
+              className="select-none font-display text-[clamp(2.4rem,4.5vw,3.8rem)] uppercase leading-none opacity-25"
               style={{ color: project.tint[1] }}
             >
               {project.title.split(" ")[0]}
@@ -62,10 +62,9 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         </span>
       </div>
 
-      {/* --- caption bar ------------------------------------------ */}
-      <div className="mt-3 flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2.5">
-        <span className="flex items-center gap-2 font-heading text-sm font-semibold text-neutral-900">
-          <span aria-hidden className="text-accent">✳</span>
+      {/* --- the thick polaroid chin with the caption -------------- */}
+      <div className="flex items-center justify-between px-1 pb-2 pt-5">
+        <span className="font-heading text-sm font-semibold text-neutral-900">
           {project.title}
         </span>
         <span className="font-mono text-[11px] tracking-wide text-neutral-500">

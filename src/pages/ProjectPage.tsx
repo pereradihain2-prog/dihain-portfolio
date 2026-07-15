@@ -47,11 +47,11 @@ export default function ProjectPage() {
           </Link>
         </motion.div>
 
-        <motion.p variants={fadeUp} className="mt-10">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-neutral-600">
-            <span aria-hidden className="text-accent">✳</span>
-            {project.meta.toUpperCase()}
-          </span>
+        <motion.p
+          variants={fadeUp}
+          className="mt-10 font-mono text-[11px] tracking-[0.25em] text-muted"
+        >
+          {project.meta.toUpperCase()}
         </motion.p>
 
         <motion.h1
@@ -163,7 +163,7 @@ export default function ProjectPage() {
                     key={feature}
                     className="flex gap-2.5 border-b border-line pb-3 text-sm leading-snug text-ink last:border-0 last:pb-0"
                   >
-                    <span aria-hidden className="text-accent">✳</span>
+                    <span aria-hidden className="text-accent">·</span>
                     {feature}
                   </li>
                 ))}

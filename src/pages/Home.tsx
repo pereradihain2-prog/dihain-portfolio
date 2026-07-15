@@ -14,7 +14,6 @@ import { Ticker } from "@/components/Ticker";
 import { Work } from "@/components/Work";
 import { Studio } from "@/components/Studio";
 import { About } from "@/components/About";
-import { Toolkit } from "@/components/Toolkit";
 import { Contact } from "@/components/Contact";
 
 /** Remembered across route changes so the counter only plays once. */
@@ -58,7 +57,6 @@ export default function Home() {
         <Work />
         <Studio />
         <About />
-        <Toolkit />
         <Contact />
       </main>
     </motion.div>

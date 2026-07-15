@@ -109,13 +109,27 @@ export function Nav() {
                 go(nav.cta.target);
               }}
               className={cn(
-                "rounded-full px-5 py-2 font-heading text-sm font-semibold transition-all duration-500",
-                overHero
-                  ? "bg-white text-neutral-900 hover:shadow-[0_0_28px_rgb(255_255_255_/_0.35)]"
-                  : "bg-ink text-white hover:shadow-[0_8px_24px_rgb(0_0_0_/_0.25)]",
+                "group relative inline-flex items-center overflow-hidden rounded-full px-5 py-2 font-heading text-sm font-semibold transition-colors duration-500",
+                overHero ? "bg-white text-neutral-900" : "bg-ink text-white",
               )}
             >
-              {nav.cta.label}
+              {/* orange sweep rising on hover */}
+              <span
+                aria-hidden
+                className="absolute inset-0 translate-y-[102%] rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+              />
+              {/* rolling label */}
+              <span className="relative overflow-hidden">
+                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[115%]">
+                  {nav.cta.label}
+                </span>
+                <span
+                  aria-hidden
+                  className="absolute inset-0 block translate-y-[115%] text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
+                >
+                  {nav.cta.label}
+                </span>
+              </span>
             </a>
           </div>
 

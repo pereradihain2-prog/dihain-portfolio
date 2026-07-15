@@ -113,17 +113,10 @@ export function Hero({ ready }: HeroProps) {
           </motion.h1>
 
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
-            <Button
-              anchor={hero.primaryCta.anchor}
-              className="bg-white text-neutral-900 hover:shadow-[0_0_36px_rgb(0_0_0_/_0.3)]"
-            >
+            <Button anchor={hero.primaryCta.anchor} variant="light">
               {hero.primaryCta.label}
             </Button>
-            <Button
-              to={hero.ghostCta.route}
-              variant="ghost"
-              className="border-white/30 bg-white/10 text-white hover:border-white/60 hover:shadow-[0_0_28px_rgb(255_255_255_/_0.15)]"
-            >
+            <Button to={hero.ghostCta.route} variant="ghostLight">
               {hero.ghostCta.label}
             </Button>
           </motion.div>
@@ -190,7 +183,7 @@ export function Hero({ ready }: HeroProps) {
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 1.5, duration: 0.8 }}
       >
-        <span className="flex items-center gap-3 rounded-full bg-black/35 px-5 py-2.5 font-mono text-[10px] tracking-[0.35em] text-white/85 backdrop-blur">
+        <span className="flex items-center gap-3 font-mono text-[10px] tracking-[0.35em] text-white/85">
           {hero.scrollCue.toUpperCase()}
           <motion.span
             aria-hidden

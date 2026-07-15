@@ -5,7 +5,6 @@
  * sections here as they're written (content lives in site.ts).
  */
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { about, aboutPage, hero } from "@/content/site";
 import { fadeUp, staggerParent } from "@/lib/motion";
@@ -53,11 +52,11 @@ export default function AboutPage() {
           </motion.p>
         </div>
 
-        <motion.p variants={fadeUp} className="mt-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-neutral-600">
-            <span aria-hidden className="text-accent">✳</span>
-            {aboutPage.pill.toUpperCase()}
-          </span>
+        <motion.p
+          variants={fadeUp}
+          className="mt-8 font-mono text-[11px] tracking-[0.25em] text-muted"
+        >
+          {aboutPage.pill.toUpperCase()}
         </motion.p>
       </motion.div>
 
@@ -75,8 +74,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2.5">
-                  <span className="flex items-center gap-2 font-heading text-sm font-semibold text-neutral-900">
-                    <span aria-hidden className="text-accent">✳</span>
+                  <span className="font-heading text-sm font-semibold text-neutral-900">
                     {about.portraitCaption.title}
                   </span>
                   <span className="font-mono text-[11px] tracking-wide text-neutral-500">
@@ -149,15 +147,9 @@ export default function AboutPage() {
             {aboutPage.wipNote.toUpperCase()}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
-            <Link
-              to={aboutPage.ctas.work.target}
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-heading text-sm font-semibold tracking-wide text-white transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_36px_rgb(255_90_31_/_0.45)]"
-            >
+            <Button to={aboutPage.ctas.work.target}>
               {aboutPage.ctas.work.label}
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
+            </Button>
             <Button to={aboutPage.ctas.talk.route} variant="ghost">
               {aboutPage.ctas.talk.label}
             </Button>

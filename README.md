@@ -49,10 +49,9 @@ src/
     ├── ProjectCard.tsx    ← one project card
     ├── Studio.tsx         ← Northrise Digital banner
     ├── About.tsx          ← story + facts + animated counters
-    ├── Toolkit.tsx        ← skills grid
-    ├── Contact.tsx        ← closing CTA
+    ├── Contact.tsx        ← closing CTA (the stack lives on /stack)
     ├── Footer.tsx
-    └── ui/                ← Reveal, Magnetic, Button, SectionHeading, PendingLink
+    └── ui/                ← Reveal, Magnetic, Button, PendingLink
 ```
 
 All animations respect `prefers-reduced-motion` — smooth scroll, parallax, and the preloader switch off automatically for users who ask for less motion.

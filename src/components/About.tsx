@@ -44,12 +44,11 @@ export function Counter({ value }: { value: number }) {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-28 md:py-36">
-      {/* heading, template style: pill badge + two-tone headline */}
+      {/* heading, template style: mono eyebrow + two-tone headline */}
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[11px] tracking-[0.2em] text-neutral-600">
-          <span aria-hidden className="text-accent">✳</span>
+        <p className="font-mono text-[11px] tracking-[0.25em] text-muted">
           {about.badge.toUpperCase()}
-        </span>
+        </p>
       </Reveal>
       <Reveal delay={0.1}>
         <h2 className="mt-6 font-heading text-6xl font-bold tracking-tight md:text-8xl">
@@ -72,8 +71,7 @@ export function About() {
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between rounded-lg bg-neutral-100 px-4 py-2.5">
-                  <span className="flex items-center gap-2 font-heading text-sm font-semibold text-neutral-900">
-                    <span aria-hidden className="text-accent">✳</span>
+                  <span className="font-heading text-sm font-semibold text-neutral-900">
                     {about.portraitCaption.title}
                   </span>
                   <span className="font-mono text-[11px] tracking-wide text-neutral-500">
